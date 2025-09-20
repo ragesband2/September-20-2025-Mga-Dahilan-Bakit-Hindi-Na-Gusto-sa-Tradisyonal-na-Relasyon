@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon Era at Uri</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #444;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .table-container {
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-display {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.7);
+            max-width: 80%;
+            max-height: 80%;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+        }
+        
+        .close-btn {
+            float: right;
+            cursor: pointer;
+            font-size: 24px;
+            color: #aaa;
+        }
+        
+        .close-btn:hover {
+            color: #000;
+        }
+        
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            25% { filter: hue-rotate(90deg); }
+            50% { filter: hue-rotate(180deg); }
+            75% { filter: hue-rotate(270deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes glowEffect {
+            0% { box-shadow: 0 0 5px #ff0000; }
+            25% { box-shadow: 0 0 20px #00ff00; }
+            50% { box-shadow: 0 0 20px #0000ff; }
+            75% { box-shadow: 0 0 20px #ffff00; }
+            100% { box-shadow: 0 0 5px #ff0000; }
+        }
+        
+        .effect-active {
+            animation: hueShift 2s ease-in-out infinite, glowEffect 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Dahilan Bakit Hindi Na Gusto sa Tradisyonal na Relasyon</h1>
+        
+        <div class="table-container">
+            <h2>Mga Era ng Relasyon</h2>
+            <table id="eraTable">
+                <thead>
+                    <tr>
+                        <th>Era</th>
+                        <th>10 Utos/Pangangailangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable" data-text="Monogamy era: Isang tao lamang ang partner mo sa buong buhay. Mayroon kang obligasyon na maging tapat at eksklusibo.">
+                        <td>Monogamy Era</td>
+                        <td>"Isang tao lamang ang partner mo sa buong buhay. Mayroon kang obligasyon na maging tapat at eksklusibo."</td>
+                    </tr>
+                    <tr class="clickable" data-text="Bigamy era: Dalawang tao ang iyong legal na kasama nang sabay-sabay. Mahirap na iharap ang katotohanan sa lipunan.">
+                        <td>Bigamy Era</td>
+                        <td>"Dalawang tao ang iyong legal na kasama nang sabay-sabay. Mahirap na iharap ang katotohanan sa lipunan."</td>
+                    </tr>
+                    <tr class="clickable" data-text="Ex era: Naghihintay ka ng dating kasintahan na bumalik. Nakakadepress dahil sa nakaraang relasyon na hindi natapos nang maayos.">
+                        <td>Ex Era</td>
+                        <td>"Naghihintay ka ng dating kasintahan na bumalik. Nakakadepress dahil sa nakaraang relasyon na hindi natapos nang maayos."</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="table-container">
+            <h2>Mga Uri ng Relasyon</h2>
+            <table id="typeTable">
+                <thead>
+                    <tr>
+                        <th>Uri ng Relasyon</th>
+                        <th>Dahilan Bakit Gusto na Pumasok sa Open Relationship</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable" data-text="Closed Relationship: Limitado ang kalayaan mo. Dapat kang maging eksklusibo at hindi ka makakapagkaroon ng iba pang partners.">
+                        <td>Closed Relationship</td>
+                        <td>"Limitado ang kalayaan mo. Dapat kang maging eksklusibo at hindi ka makakapagkaroon ng iba pang partners."</td>
+                    </tr>
+                    <tr class="clickable" data-text="Open Relationship: Mas malaya ka. Makakapagkaroon ka ng iba pang partners nang may respeto at transparensya. Libre kang umibig nang totoo at walang pagkukulang.">
+                        <td>Open Relationship</td>
+                        <td>"Mas malaya ka. Makakapagkaroon ka ng iba pang partners nang may respeto at transparensya. Libre kang umibig nang totoo at walang pagkukulang."</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px; color: #666;">
+            <strong>Important Note:</strong> Polygamy is not recommended as it often leads to unequal power dynamics and emotional harm.
+        </p>
+    </div>
+
+    <!-- Image Display Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="image-display" id="imageDisplay">
+        <span class="close-btn">&times;</span>
+        <img id="displayedImage" src="" alt="Relationship Image" style="max-width: 100%; max-height: 70vh; border-radius: 5px;">
+        <p id="displayText" style="margin-top: 15px; font-style: italic;"></p>
+    </div>
+
+    <script>
+        // Text-to-Speech functionality
+        const synth = window.speechSynthesis;
+        
+        function speakText(text) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'fil-PH'; // Filipino language setting
+            utterance.rate = 0.9; // Slightly slower for better understanding
+            utterance.pitch = 1;
+            
+            synth.speak(utterance);
+        }
+
+        // Image sources based on context
+        const imageSources = {
+            "Monogamy": "https://picsum.photos/seed/monogamy/400/300.jpg",
+            "Bigamy": "https://picsum.photos/seed/bigamy/400/300.jpg",
+            "Ex": "https://picsum.photos/seed/exrelationship/400/300.jpg",
+            "Closed": "https://picsum.photos/seed/closedrelationship/400/300.jpg",
+            "Open": "https://picsum.photos/seed/openrelationship/400/300.jpg"
+        };
+
+        // Get random image from Picsum Photos
+        function getRandomImage(seed) {
+            return `https://picsum.photos/seed/${seed}/400/300.jpg`;
+        }
+
+        // Handle table click events
+        document.querySelectorAll('.clickable').forEach(row => {
+            row.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                const firstCell = this.querySelector('td:first-child').textContent.trim();
+                
+                // Show image modal
+                const overlay = document.getElementById('overlay');
+                const imageDisplay = document.getElementById('imageDisplay');
+                const displayedImage = document.getElementById('displayedImage');
+                const displayText = document.getElementById('displayText');
+                
+                // Set image source based on cell content
+                displayedImage.src = getRandomImage(firstCell.toLowerCase().replace(/\s+/g, ''));
+                displayText.textContent = text;
+                
+                overlay.style.display = 'block';
+                imageDisplay.style.display = 'block';
+                
+                // Apply effects
+                setTimeout(() => {
+                    displayedImage.classList.add('effect-active');
+                    displayText.classList.add('effect-active');
+                }, 100);
+                
+                // Speak the text
+                speakText(text);
+            });
+        });
+
+        // Close modal functionality
+        document.querySelector('.close-btn').addEventListener('click', function() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('imageDisplay').style.display = 'none';
+            document.getElementById('displayedImage').classList.remove('effect-active');
+            document.getElementById('displayText').classList.remove('effect-active');
+            synth.cancel(); // Stop speaking when closing
+        });
+
+        document.getElementById('overlay').addEventListener('click', function() {
+            document.querySelector('.close-btn').click();
+        });
+
+        // Prevent default behavior for some keys
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelector('.close-btn').click();
+            }
+        });
+    </script>
+</body>
+</html>
